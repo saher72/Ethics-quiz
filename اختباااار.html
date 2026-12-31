@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار أخلاقيات المهنة والأنظمة السعودية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Amiri & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        editorial: ['Amiri', 'serif'],
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        parchment: '#F6F1E7',
+                        surface: '#FFFDF9',
+                        line: '#E5DAC8',
+                        emeraldDeep: '#0B2E26',
+                        emeraldMid: '#12463A',
+                        copper: '#B86B2B',
+                        copperSoft: '#FBF1E6',
+                        gold: '#D9A05B',
+                        ink: '#1A2421',
+                        muted: '#5D6B65',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --parchment: #F6F1E7;
+            --surface: #FFFDF9;
+            --line: #E5DAC8;
+            --emerald-deep: #0B2E26;
+            --copper: #B86B2B;
+            --ink: #1A2421;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--parchment);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 88% 8%, rgba(184, 107, 43, 0.08), transparent 36%),
+                radial-gradient(circle at 12% 90%, rgba(11, 46, 38, 0.07), transparent 42%),
+                url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230B2E26' stroke-width='0.6' opacity='0.035'%3E%3Cpath d='M48 0L96 48L48 96L0 48z'/%3E%3Cpath d='M48 16L80 48L48 80L16 48z'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .app-layer { position: relative; z-index: 2; }
+
+        .editorial-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            box-shadow: 0 4px 20px -8px rgba(11, 46, 38, 0.08);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .pill-btn {
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .pill-btn.active {
+            background-color: #0B2E26;
+            color: #FFFDF9;
+            border-color: #0B2E26;
+            box-shadow: 0 8px 20px -8px rgba(11, 46, 38, 0.4);
+        }
+
+        .quiz-opt {
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .quiz-opt:hover:not(:disabled) {
+            transform: translateX(-4px);
+            border-color: #0B2E26;
+            background-color: #FBF1E6;
+        }
+
+        .view-enter {
+            animation: viewEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes viewEnter {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-swap {
+            animation: cardSwap 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes cardSwap {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .view-enter, .card-swap { animation: none !important; }
+            .editorial-card, .pill-btn, .quiz-opt, #res-ring { transition: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-emeraldDeep/95 backdrop-blur-md text-parchment border-b border-gold/30 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="goHome()" class="flex items-center gap-3 text-right group">
+                <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/55 flex items-center justify-center text-gold text-lg transition-transform group-hover:scale-105">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <div>
+                    <div class="font-bold text-sm sm:text-base text-white leading-tight">اختبار أخلاقيات المهنة والأنظمة السعودية</div>
+                    <div class="text-[11px] text-emerald-100/80">بنك الأسئلة الشامل • 40 سؤالاً من السلايدات</div>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2">
+                <div id="header-timer" class="hidden items-center gap-1.5 bg-white/10 border border-white/20 px-3 py-1.5 rounded-xl font-mono text-xs sm:text-sm font-bold text-gold">
+                    <i class="fa-regular fa-clock"></i>
+                    <span id="timer-display">00:00</span>
+                </div>
+                <button id="header-home-btn" onclick="goHome()" class="hidden text-xs font-bold bg-copper hover:bg-[#9f5a20] text-white px-3.5 py-2 rounded-xl transition">
+                    <i class="fa-solid fa-house ml-1"></i>البداية
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layer -->
+    <main class="app-layer flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-10">
+
+        <!-- ==================== VIEW 1: START & CONTROLS ==================== -->
+        <section id="view-start" class="view-enter space-y-6">
+
+            <!-- Hero Header -->
+            <div class="relative rounded-[2rem] bg-gradient-to-l from-[#0B2E26] via-[#0F3C32] to-[#12463A] text-white p-6 sm:p-10 shadow-xl border border-gold/30 overflow-hidden">
+                <div class="relative z-10">
+                    <div class="inline-flex items-center gap-2 bg-white/10 border border-gold/40 text-[#F4D9B0] text-xs font-bold px-3.5 py-1.5 rounded-full mb-4">
+                        <span class="w-2 h-2 rounded-full bg-gold"></span>
+                        <span>3 ملفات سلايدات معتمدة</span>
+                    </div>
+                    <h1 class="font-editorial text-3xl sm:text-5xl font-bold leading-snug text-white mb-4">
+                        اختبار أخلاقيات المهنة والأنظمة السعودية
+                    </h1>
+                    <p class="text-emerald-50/90 text-xs sm:text-sm md:text-base font-medium leading-relaxed mb-6">
+                        المواد الأخلاقية والرقابة &nbsp;|&nbsp; أخلاقيات المهنة في نظام العمل &nbsp;|&nbsp; شروط المهنة في الإسلام
+                    </p>
+
+                    <!-- Stats Bar -->
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-lg">
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-3 text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-gold">40</div>
+                            <div class="text-[11px] text-emerald-100/85">سؤالاً</div>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-3 text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-white">20</div>
+                            <div class="text-[11px] text-emerald-100/85">اختيار من متعدد</div>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-2xl p-3 text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-white">20</div>
+                            <div class="text-[11px] text-emerald-100/85">صح وخطأ</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden sm:block absolute -left-10 -bottom-10 w-56 h-56 rounded-full border border-gold/20 pointer-events-none"></div>
+                <div class="hidden sm:block absolute -left-4 -bottom-4 w-40 h-40 rounded-full border border-gold/15 pointer-events-none"></div>
+            </div>
+
+            <!-- Controls Card -->
+            <div class="editorial-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div>
+                    <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-emeraldDeep mb-1">إعدادات الاختبار</h2>
+                    <p class="text-xs sm:text-sm text-muted">اختر نوع الأسئلة والموضوع وطريقة التصحيح ثم اضغط «ابدأ الاختبار».</p>
+                </div>
+
+                <!-- Mode Selector -->
+                <div>
+                    <label class="block text-xs font-bold text-muted mb-2">نوع الأسئلة:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" onclick="selectMode('all')" id="mode-all" class="pill-btn active border border-line bg-parchment/60 text-emeraldDeep font-bold py-3 px-4 rounded-2xl text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>الكل (40 سؤالاً)</span>
+                        </button>
+                        <button type="button" onclick="selectMode('mcq')" id="mode-mcq" class="pill-btn border border-line bg-parchment/60 text-emeraldDeep font-bold py-3 px-4 rounded-2xl text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-list-ul"></i>
+                            <span>اختيار من متعدد فقط (20)</span>
+                        </button>
+                        <button type="button" onclick="selectMode('tf')" id="mode-tf" class="pill-btn border border-line bg-parchment/60 text-emeraldDeep font-bold py-3 px-4 rounded-2xl text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>صح وخطأ فقط (20)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Topic Filter -->
+                <div>
+                    <label class="block text-xs font-bold text-muted mb-2">تصفية حسب الموضوع:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
+                        <button type="button" onclick="selectTopic('all')" id="topic-all" class="pill-btn active border border-line bg-parchment/60 text-emeraldDeep font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm">جميع المواضيع</button>
+                        <button type="button" onclick="selectTopic('ethics_civil')" id="topic-ethics_civil" class="pill-btn border border-line bg-parchment/60 text-emeraldDeep font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm">المواد الأخلاقية والرقابة</button>
+                        <button type="button" onclick="selectTopic('labor_law')" id="topic-labor_law" class="pill-btn border border-line bg-parchment/60 text-emeraldDeep font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm">نظام العمل</button>
+                        <button type="button" onclick="selectTopic('islamic_conditions')" id="topic-islamic_conditions" class="pill-btn border border-line bg-parchment/60 text-emeraldDeep font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm">شروط المهنة في الإسلام</button>
+                    </div>
+                </div>
+
+                <!-- Feedback & Shuffle -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-line">
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-muted">طريقة التصحيح:</label>
+                        <label class="flex items-center gap-2.5 p-3 rounded-2xl border border-line bg-parchment/50 cursor-pointer hover:border-emeraldDeep transition">
+                            <input type="radio" name="feedback-mode" value="instant" checked class="w-4 h-4 accent-[#0B2E26]">
+                            <div>
+                                <div class="text-sm font-bold text-emeraldDeep">تصحيح فوري</div>
+                                <div class="text-[11px] text-muted">عرض الإجابة والتعليل مباشرة بعد كل سؤال</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-3 rounded-2xl border border-line bg-parchment/50 cursor-pointer hover:border-emeraldDeep transition">
+                            <input type="radio" name="feedback-mode" value="exam" class="w-4 h-4 accent-[#0B2E26]">
+                            <div>
+                                <div class="text-sm font-bold text-emeraldDeep">نمط الاختبار</div>
+                                <div class="text-[11px] text-muted">تظهر الدرجة والتعليلات في النهاية فقط</div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="space-y-2.5 flex flex-col justify-between">
+                        <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-line bg-parchment/50 cursor-pointer hover:border-emeraldDeep transition">
+                            <div>
+                                <div class="text-sm font-bold text-emeraldDeep">خلط الأسئلة والخيارات</div>
+                                <div class="text-[11px] text-muted">ترتيب عشوائي للأسئلة وخيارات الاختيار من متعدد</div>
+                            </div>
+                            <input id="toggle-shuffle" type="checkbox" checked class="w-5 h-5 accent-[#B86B2B] rounded">
+                        </label>
+
+                        <div class="space-y-2">
+                            <div id="selection-count" class="text-xs text-center font-bold text-copper">عدد الأسئلة المختارة: 40 سؤالاً</div>
+                            <button onclick="startNewQuiz()" class="w-full bg-copper hover:bg-[#9f5a20] text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg shadow-copper/25 transition hover:-translate-y-0.5 flex items-center justify-center gap-2 text-base">
+                                <i class="fa-solid fa-play"></i>
+                                <span>ابدأ الاختبار الآن</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attempt History -->
+            <div id="history-section" class="hidden editorial-card rounded-3xl p-6">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <h3 class="font-editorial text-2xl font-bold text-emeraldDeep flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-copper text-lg"></i>
+                        <span>سجل المحاولات السابقة</span>
+                    </h3>
+                    <button onclick="clearHistory()" class="text-xs font-bold text-red-700 hover:underline">مسح السجل</button>
+                </div>
+                <div id="history-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: LIVE QUIZ SCREEN ==================== -->
+        <section id="view-quiz" class="hidden view-enter space-y-5">
+            <!-- Progress Bar & Badges -->
+            <div class="editorial-card rounded-2xl p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-2.5">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="q-badge-topic" class="bg-emeraldDeep/10 text-emeraldDeep border border-emeraldDeep/20 font-bold px-3 py-1 rounded-full">الموضوع</span>
+                        <span id="q-badge-type" class="bg-copperSoft text-copper border border-copper/25 font-bold px-3 py-1 rounded-full">صح وخطأ</span>
+                    </div>
+                    <div class="font-bold text-muted">
+                        السؤال <span id="q-cur-num" class="text-emeraldDeep text-base">1</span> من <span id="q-total-num">40</span>
+                    </div>
+                </div>
+                <div class="w-full h-2.5 bg-parchment rounded-full overflow-hidden border border-line">
+                    <div id="q-progress-bar" class="h-full bg-gradient-to-l from-copper to-emeraldDeep rounded-full transition-all duration-300" style="width: 2.5%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="question-card" class="editorial-card rounded-3xl p-6 sm:p-8 card-swap">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <span id="q-mode-pill" class="text-xs font-bold text-muted">تصحيح فوري</span>
+                    <span id="q-answered-pill" class="hidden text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-full">تمت الإجابة</span>
+                </div>
+
+                <h2 id="q-text" class="text-lg sm:text-2xl font-bold text-emeraldDeep leading-relaxed mb-6"></h2>
+
+                <div id="q-options" class="space-y-3"></div>
+
+                <div id="q-rationale" class="hidden mt-6 p-4 rounded-2xl border text-sm leading-relaxed"></div>
+            </div>
+
+            <!-- Nav Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex gap-2">
+                    <button id="btn-prev" onclick="navigateQuestion(-1)" class="bg-surface hover:bg-copperSoft text-emeraldDeep border border-line font-bold px-5 py-3 rounded-2xl transition disabled:opacity-40">
+                        <i class="fa-solid fa-arrow-right ml-1"></i>السابق
+                    </button>
+                    <button id="btn-next" onclick="navigateQuestion(1)" class="bg-emeraldDeep hover:bg-emeraldMid text-white font-bold px-6 py-3 rounded-2xl shadow transition">
+                        التالي<i class="fa-solid fa-arrow-left mr-1"></i>
+                    </button>
+                </div>
+
+                <button onclick="openFinishModal()" class="bg-copper hover:bg-[#9f5a20] text-white font-bold px-5 py-3 rounded-2xl shadow transition text-sm">
+                    <i class="fa-solid fa-flag-checkered ml-1"></i>إنهاء الاختبار
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: RESULTS SCREEN ==================== -->
+        <section id="view-results" class="hidden view-enter space-y-6">
+            <div class="editorial-card rounded-3xl p-6 sm:p-9 text-center">
+                <!-- Animated SVG Score Ring -->
+                <div class="relative w-36 h-36 mx-auto mb-5">
+                    <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="52" stroke="#E5DAC8" stroke-width="10" fill="none" />
+                        <circle id="res-ring" cx="60" cy="60" r="52" stroke="#0B2E26" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" style="transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);" />
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span id="res-pct" class="text-3xl font-extrabold text-emeraldDeep">0%</span>
+                        <span class="text-[11px] font-bold text-muted">النسبة</span>
+                    </div>
+                </div>
+
+                <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-emeraldDeep mb-1">نتيجة الاختبار</h2>
+                <p id="res-message" class="text-sm sm:text-base text-muted mb-6"></p>
+
+                <!-- Summary Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto mb-6">
+                    <div class="bg-parchment border border-line rounded-2xl p-3.5">
+                        <div class="text-xs font-bold text-muted">الدرجة</div>
+                        <div id="res-fraction" class="text-lg font-extrabold text-emeraldDeep">0/0</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+                        <div class="text-xs font-bold text-emerald-800">صحيحة</div>
+                        <div id="res-correct" class="text-lg font-extrabold text-emerald-700">0</div>
+                    </div>
+                    <div class="bg-red-50 border border-red-200 rounded-2xl p-3.5">
+                        <div class="text-xs font-bold text-red-800">خاطئة</div>
+                        <div id="res-wrong" class="text-lg font-extrabold text-red-700">0</div>
+                    </div>
+                    <div class="bg-copperSoft border border-copper/25 rounded-2xl p-3.5">
+                        <div class="text-xs font-bold text-copper">الزمن المستغرق</div>
+                        <div id="res-time" class="text-lg font-extrabold text-emeraldDeep font-mono">00:00</div>
+                    </div>
+                </div>
+
+                <!-- Breakdown by Topic -->
+                <div class="max-w-2xl mx-auto mb-7 text-right">
+                    <h3 class="text-xs font-bold text-muted mb-3">تحليل الأداء حسب الموضوع:</h3>
+                    <div id="res-breakdown" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button id="btn-retry-wrong" onclick="retryWrongOnly()" class="bg-red-700 hover:bg-red-800 text-white font-bold px-5 py-3 rounded-2xl shadow transition text-sm">
+                        <i class="fa-solid fa-rotate-right ml-1"></i>إعادة اختبار الأخطاء فقط
+                    </button>
+                    <button onclick="restartReshuffled()" class="bg-emeraldDeep hover:bg-emeraldMid text-white font-bold px-5 py-3 rounded-2xl shadow transition text-sm">
+                        <i class="fa-solid fa-shuffle ml-1"></i>إعادة الاختبار بترتيب جديد
+                    </button>
+                    <button onclick="toggleReview()" class="bg-copper hover:bg-[#9f5a20] text-white font-bold px-5 py-3 rounded-2xl shadow transition text-sm">
+                        <i class="fa-solid fa-list-check ml-1"></i>مراجعة الإجابات
+                    </button>
+                    <button onclick="goHome()" class="bg-parchment hover:bg-copperSoft text-emeraldDeep border border-line font-bold px-5 py-3 rounded-2xl transition text-sm">
+                        الشاشة الرئيسية
+                    </button>
+                </div>
+            </div>
+
+            <!-- Detailed Review (auto-shown under results) -->
+            <div id="res-review-container" class="space-y-3">
+                <h3 class="font-editorial text-2xl font-bold text-emeraldDeep px-1">المراجعة التفصيلية لجميع الإجابات</h3>
+                <div id="res-review-list" class="space-y-3"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-layer mt-auto py-5 text-center text-xs text-muted border-t border-line bg-surface/75">
+        اختبار أخلاقيات المهنة والأنظمة السعودية • 40 سؤالاً مستخرجة من السلايدات الثلاثة
+    </footer>
+
+    <!-- Custom Finish Modal -->
+    <div id="finish-modal" class="hidden fixed inset-0 bg-emeraldDeep/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="editorial-card rounded-3xl max-w-md w-full p-6 text-center shadow-2xl view-enter">
+            <h3 class="font-editorial text-2xl font-bold text-emeraldDeep mb-2">إنهاء الاختبار وعرض النتيجة؟</h3>
+            <p id="finish-modal-msg" class="text-sm text-muted mb-6"></p>
+            <div class="flex gap-3">
+                <button onclick="finalizeQuiz()" class="flex-1 bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-2.5 rounded-xl transition">نعم، عرض النتيجة</button>
+                <button onclick="closeFinishModal()" class="flex-1 bg-parchment border border-line text-emeraldDeep font-bold py-2.5 rounded-xl transition">متابعة الحل</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. TOPIC METADATA & 40-QUESTION BANK
+        // =========================================================================
+        const TOPIC_LABELS = {
+            ethics_civil: 'المواد الأخلاقية والرقابة',
+            labor_law: 'نظام العمل',
+            islamic_conditions: 'شروط المهنة في الإسلام'
+        };
+
+        const QUESTIONS = [
+            // --- Topic 1: المواد الأخلاقية والرقابة (ethics_civil) — 8 TF + 8 MCQ ---
+            {
+                id: 1, topic: 'ethics_civil', type: 'tf',
+                q: 'نص نظام الخدمة المدنية في مادته الأولى على أن «الجدارة» هي الأساس في اختيار الموظفين لشغل الوظيفة العامة.',
+                opts: ['صواب', 'خطأ'], ans: 0,
+                exp: 'نصت المادة الأولى على أن الجدارة هي الأساس في اختيار الموظفين وتشمل الكفاءة الفنية والإدارية والمواظبة وحسن السلوك.'
+            },
+            {
+                id: 2, topic: 'ethics_civil', type: 'tf',
+                q: 'من شروط التعيين في المادة الرابعة أن يكون الموظف غير محكوم عليه بحد شرعي أو جريمة مخلة بالشرف والأمانة حتى يمضي على انتهاء التنفيذ خمس سنوات على الأقل.',
+                opts: ['صواب', 'خطأ'], ans: 1,
+                exp: 'المدة النظامية هي ثلاث سنوات على الأقل وليس خمس سنوات.'
+            },
+            {
+                id: 3, topic: 'ethics_civil', type: 'tf',
+                q: 'يحظر على الموظف إفشاء الأسرار التي يطلع عليها بحكم وظيفته سواء كان على رأس العمل أو حتى بعد تركه الخدمة.',
+                opts: ['صواب', 'خطأ'], ans: 0,
+                exp: 'نصت المادة الثانية عشرة فقرة (هـ) على حظر إفشاء الأسرار أثناء الخدمة وبعد تركها.'
+            },
+            {
+                id: 4, topic: 'ethics_civil', type: 'tf',
+                q: 'تشمل عقوبة الحرمان من علاوة دورية واحدة موظفي المرتبة العاشرة فما دون، ولا تشمل موظفي المرتبة الحادية عشرة فما فوق.',
+                opts: ['صواب', 'خطأ'], ans: 1,
+                exp: 'تشمل عقوبة الحرمان من علاوة دورية واحدة كلتا الفئتين (المرتبة العاشرة فما دون، والمرتبة الحادية عشرة فما فوق).'
+            },
+            {
+                id: 5, topic: 'ethics_civil', type: 'tf',
+                q: 'لا يملك توقيع عقوبة «الفصل» على الموظف العام أثناء خدمته إلا ديوان المظالم.',
+                opts: ['صواب', 'خطأ'], ans: 0,
+                exp: 'ورد في المادة (32) من نظام تأديب الموظفين أن عقوبة الفصل لا يملك توقيعها إلا ديوان المظالم.'
+            },
+            {
+                id: 6, topic: 'ethics_civil', type: 'tf',
+                q: 'يُعاقب الموظف المرتشي في نظام مكافحة الرشوة ولو لم ينوِ القيام بالعمل الذي وعد به، ما دام أنه طلب أو وعد بأخذ الرشوة.',
+                opts: ['صواب', 'خطأ'], ans: 0,
+                exp: 'نصت المادة الأولى من نظام مكافحة الرشوة على أن عدم نية الموظف القيام بالعمل لا يؤثر في قيام الجريمة.'
+            },
+            {
+                id: 7, topic: 'ethics_civil', type: 'tf',
+                q: 'من عرض رشوة على موظف عام ولم تُقبل منه لا يُعاقب في النظام لأن الجريمة لم تكتمل.',
+                opts: ['صواب', 'خطأ'], ans: 1,
+                exp: 'نصت المادة التاسعة على معاقبة من عرض رشوة ولم تُقبل منه بالسجن حتى عشر سنوات وغرامة حتى مليون ريال أو بإحدى العقوبتين.'
+            },
+            {
+                id: 8, topic: 'ethics_civil', type: 'tf',
+                q: 'الرقابة «الموضوعية» لديوان المظالم تتمثل في قضاء الإلغاء، ودعاوى التعويض والحقوق الوظيفية.',
+                opts: ['صواب', 'خطأ'], ans: 0,
+                exp: 'تنقسم رقابة الديوان إلى موضوعية (الإلغاء والتعويض والحقوق) وشخصية (قضاء التأديب).'
+            },
+            {
+                id: 9, topic: 'ethics_civil', type: 'mcq',
+                q: 'شعار وزارة الخدمة المدنية الذي يؤكد شروط الكفاءة في التعيين مقتبس من قوله تعالى:',
+                opts: [
+                    '﴿إِنَّ خَيْرَ مَنِ اسْتَأْجَرْتَ الْقَوِيُّ الْأَمِينُ﴾',
+                    '﴿يَا أَيُّهَا الَّذِينَ آمَنُوا أَوْفُوا بِالْعُقُودِ﴾',
+                    '﴿إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا الْأَمَانَاتِ إِلَى أَهْلِهَا﴾',
+                    '﴿وَآخَرُونَ يَضْرِبُونَ فِي الْأَرْضِ يَبْتَغُونَ مِن فَضْلِ اللَّهِ﴾'
+                ],
+                ans: 0,
+                exp: 'تأكيداً لشروط الكفاءة في المادة الرابعة، كان شعار وزارة الخدمة المدنية قوله سبحانه: ﴿إِنَّ خَيْرَ مَنِ اسْتَأْجَرْتَ الْقَوِيُّ الْأَمِينُ﴾ [القصص: 26].'
+            },
+            {
+                id: 10, topic: 'ethics_civil', type: 'mcq',
+                q: 'تُمنح العلاوة الدورية للموظف العام وفق سلم الرواتب بنقله إلى الدرجة التالية في المرتبة نفسها وذلك من:',
+                opts: [
+                    'أول شهر محرم من كل سنة',
+                    'أول شهر رمضان من كل سنة',
+                    'بداية السنة الميلادية',
+                    'تاريخ ميلاد الموظف'
+                ],
+                ans: 0,
+                exp: 'نصت المادة (17) من نظام الخدمة المدنية على أن نقل الموظف للدرجة التالية يتم من أول شهر محرم من كل سنة.'
+            },
+            {
+                id: 11, topic: 'ethics_civil', type: 'mcq',
+                q: 'إذا انتهت خدمة الموظف العام دون أن يتمتع بإجازاته العادية المستحقة، فإنه يُعوّض عنها في حدود:',
+                opts: ['شهر واحد', 'شهرين', 'ثلاثة أشهر', 'ستة أشهر'],
+                ans: 2,
+                exp: 'يستحق الموظف إجازة عادية 30 يوماً سنوياً، وإذا انتهت خدمته يعوّض عما يستحقه في حدود ثلاثة أشهر.'
+            },
+            {
+                id: 12, topic: 'ethics_civil', type: 'mcq',
+                q: 'الحد الأقصى للحسم من راتب الموظف (المرتبة العاشرة فما دون) كعقوبة تأديبية هو:',
+                opts: [
+                    'صافي راتب شهر واحد ولا يتجاوز ربع الراتب شهرياً',
+                    'صافي راتب ثلاثة أشهر على ألا يتجاوز المحسوم شهرياً ثلث صافي الراتب',
+                    'صافي راتب ستة أشهر على ألا يتجاوز النصف شهرياً',
+                    'صافي راتب شهرين بالكامل دفعة واحدة'
+                ],
+                ans: 1,
+                exp: 'نصت المادة (32) على الحسم بما لا يتجاوز صافي راتب ثلاثة أشهر، وبحد أقصى ثلث صافي الراتب الشهري.'
+            },
+            {
+                id: 13, topic: 'ethics_civil', type: 'mcq',
+                q: 'عقوبة المرتشي في المادة الأولى من نظام مكافحة الرشوة هي:',
+                opts: [
+                    'السجن لا يتجاوز 5 سنوات وغرامة لا تزيد عن 500 ألف ريال',
+                    'السجن لا يتجاوز 10 سنوات وغرامة لا تزيد عن مليون ريال أو بإحدى العقوبتين',
+                    'السجن من 3 إلى 5 سنوات وغرامة من 3 إلى 10 آلاف ريال',
+                    'الفصل الإداري فقط دون سجن أو غرامة'
+                ],
+                ans: 1,
+                exp: 'يُعاقب المرتشي بالسجن مدة لا تتجاوز عشر سنوات وبغرامة لا تزيد عن مليون ريال أو بإحدى هاتين العقوبتين.'
+            },
+            {
+                id: 14, topic: 'ethics_civil', type: 'mcq',
+                q: 'وفق المادة (17) من نظام مكافحة الرشوة، يُمنح المرشد عن جريمة الرشوة (إذا لم يكن راشياً أو شريكاً أو وسيطاً) مكافأة:',
+                opts: [
+                    'لا تقل عن 5 آلاف ريال ولا تزيد عن نصف قيمة المال المصادر',
+                    'لا تقل عن 10 آلاف ريال ولا تزيد عن قيمة المال المصادر كاملاً',
+                    'ألف ريال مقطوعة فقط',
+                    'ربع قيمة المال المصادر بدون حد أدنى'
+                ],
+                ans: 0,
+                exp: 'نصت المادة السابعة عشرة من نظام مكافحة الرشوة على مكافأة لا تقل عن خمسة آلاف ريال ولا تزيد عن نصف قيمة المال المصادر.'
+            },
+            {
+                id: 15, topic: 'ethics_civil', type: 'mcq',
+                q: 'عقوبة تزوير أو تقليد خاتم أو علامة عائدة لإحدى الدوائر العامة في المملكة (المادة الثانية من نظام مكافحة التزوير) هي:',
+                opts: [
+                    'السجن من سنة إلى ثلاث سنوات فقط',
+                    'السجن من 3 إلى 5 سنوات وغرامة من 3 آلاف إلى 10 آلاف ريال',
+                    'السجن من 15 يوماً إلى سنة',
+                    'السجن من 6 أشهر إلى سنتين وغرامة من 100 إلى 1000 ريال'
+                ],
+                ans: 1,
+                exp: 'تعاقب المادة الثانية بالسجن من ثلاث إلى خمس سنوات وبغرامة من ثلاثة آلاف إلى عشرة آلاف ريال.'
+            },
+            {
+                id: 16, topic: 'ethics_civil', type: 'mcq',
+                q: 'عقوبة تزوير بطاقة وفاء أو سحب بنكية أو استعمالها مع العلم بتزويرها (المادة الثالثة عشرة) هي:',
+                opts: [
+                    'السجن حتى 10 سنوات أو غرامة حتى 50 ألف ريال أو بهما معاً',
+                    'السجن من 3 إلى 5 سنوات فقط',
+                    'السجن من سنة إلى ثلاث سنوات فقط',
+                    'غرامة مالية فقط لا تتجاوز 10 آلاف ريال'
+                ],
+                ans: 0,
+                exp: 'نصت المادة الثالثة عشرة على السجن مدة لا تزيد على عشر سنوات أو غرامة لا تزيد على خمسين ألف ريال أو بهما معاً.'
+            },
+
+            // --- Topic 2: أخلاقيات المهنة في نظام العمل (labor_law) — 6 TF + 6 MCQ ---
+            {
+                id: 17, topic: 'labor_law', type: 'tf',
+                q: 'يختص «نظام العمل» بتنظيم الوظائف الحكومية المدنية.',
+                opts: ['صواب', 'خطأ'], ans: 1,
+                exp: 'يختص نظام العمل بتنظيم الوظائف الأهلية (القطاع الخاص)، بينما نظام الخدمة المدنية يختص بالوظائف الحكومية.'
+            },
+            {
+                id: 18, topic: 'labor_law', type: 'tf',
+                q: 'يجوز لصاحب العمل تشغيل المراهقين والأحداث والنساء في الأعمال الخطرة أو الصناعات الضارة إذا زاد الأجر.',
+                opts: ['صواب', 'خطأ'], ans: 1,
+                exp: 'يمنع نظام العمل (ضمن السلوك الحسن والرفق بالعمال) تشغيل المراهقين والأحداث والنساء في الأعمال الخطرة أو الصناعات الضارة.'
+            },
+            {
+                id: 19, topic: 'labor_law', type: 'tf',
+                q: 'يحق للعامل ترك العمل دون إشعار مع احتفاظه بحقوقه النظامية إذا كان في مقر العمل خطر جسيم يهدد سلامته وعلم به صاحب العمل ولم يتخذ إجراءات إزالته.',
+                opts: ['صواب', 'خطأ'], ans: 0,
+                exp: 'كفل نظام العمل للعامل ترك العمل دون إشعار مع كامل حقوقه في حال وجود خطر جسيم لم يتخذ صاحب العمل إجراء لإزالته بعد علمه.'
+            },
+            {
+                id: 20, topic: 'labor_law', type: 'tf',
+                q: 'يجوز لصاحب العمل تكليف العامل بعمل يختلف اختلافاً جوهرياً عن العمل المتفق عليه دون موافقته الكتابية وبصفة دائمة.',
+                opts: ['صواب', 'خطأ'], ans: 1,
+                exp: 'لا يجوز ذلك إلا في حالات الضرورة، وبما تقتضيه طبيعة العمل، وبصفة مؤقتة.'
+            },
+            {
+                id: 21, topic: 'labor_law', type: 'tf',
+                q: 'إذا ثبت أن العامل أفشى الأسرار الصناعية أو التجارية الخاصة بالعمل، فيحق لصاحب العمل فصله دون مكافأة أو إشعار أو تعويض.',
+                opts: ['صواب', 'خطأ'], ans: 0,
+                exp: 'نصت المادة الرابعة (الأمانة) على حق صاحب العمل في فسخ العقد دون مكافأة أو إشعار أو تعويض عند إفشاء الأسرار الصناعية أو التجارية.'
+            },
+            {
+                id: 22, topic: 'labor_law', type: 'tf',
+                q: 'إذا حضر العامل لأداء عمله في الوقت المحدد ولم يمنعه عن العمل إلا سبب راجع لصاحب العمل، فلا يستحق أجر تلك المدة.',
+                opts: ['صواب', 'خطأ'], ans: 1,
+                exp: 'يستحق العامل أجر المدة التي لم يؤدِ فيها العمل متى كان المانع سبباً راجعاً لصاحب العمل.'
+            },
+            {
+                id: 23, topic: 'labor_law', type: 'mcq',
+                q: 'إذا انتهت خدمة العامل في نظام العمل، وجب على صاحب العمل دفع أجره وتصفية حقوقه خلال:',
+                opts: ['أسبوع على الأكثر', 'أسبوعين على الأكثر', 'شهر كامل', 'ثلاثة أشهر'],
+                ans: 0,
+                exp: 'يجب على صاحب العمل دفع أجر العامل وتصفية حقوقه خلال أسبوع على الأكثر من تاريخ انتهاء العلاقة العقدية.'
+            },
+            {
+                id: 24, topic: 'labor_law', type: 'mcq',
+                q: 'يحق لصاحب العمل فسخ عقد العامل دون مكافأة أو إشعار أو تعويض إذا:',
+                opts: [
+                    'ثبت أنه لجأ إلى التزوير ليحصل على العمل',
+                    'طلب إجازة عادية مستحقة',
+                    'طالب بتطبيق أوقات الصلاة والراحة',
+                    'اعترض على خطر جسيم في مقر العمل'
+                ],
+                ans: 0,
+                exp: 'من حالات الفسخ المشروع في المادة الخامسة (العدل) ثبوت لجوء العامل إلى التزوير للحصول على العمل.'
+            },
+            {
+                id: 25, topic: 'labor_law', type: 'mcq',
+                q: 'الجهة التي تتولى القضاء في المشكلات المتعلقة بموظفي القطاع الخاص وتوقيع العقوبات هي:',
+                opts: [
+                    'هيئة الرقابة والتحقيق',
+                    'ديوان المظالم',
+                    'هيئة تسوية الخلافات العمالية بمكتب العمل',
+                    'وزارة الخدمة المدنية'
+                ],
+                ans: 2,
+                exp: 'تتولى هيئة تسوية الخلافات العمالية بمكتب العمل التابع لوزارة العمل القضاء في مشكلات القطاع الخاص.'
+            },
+            {
+                id: 26, topic: 'labor_law', type: 'mcq',
+                q: 'من المواد المحظورة في نظام العمل (المادة الأولى: إباحة العمل):',
+                opts: [
+                    'منع دخول أية مادة محرمة شرعاً إلى أماكن العمل',
+                    'منع العمال من استخدام الهواتف الشخصية نهائياً',
+                    'منع الأجور الشهرية واستبدالها بالأسبوعية',
+                    'منع وجود فترات راحة أثناء الدوام'
+                ],
+                ans: 0,
+                exp: 'أوجب نظام العمل منع دخول أية مادة محرمة شرعاً إلى أماكن العمل وتوقيع العقوبات الشرعية والإدارية الرادعة.'
+            },
+            {
+                id: 27, topic: 'labor_law', type: 'mcq',
+                q: 'نص نظام العمل في الباب الثامن على وجوب قيام الشركة أو المؤسسة بتأمين البيئة المناسبة للمعيشة للعمال، ويشمل ذلك:',
+                opts: [
+                    'السكن المناسب والرعاية الصحية والخدمات الأساسية كالماء والكهرباء والنقل',
+                    'شراء سيارات فاخرة للعمال فقط',
+                    'تقديم تذاكر سفر سياحية شهرية',
+                    'لا يلزمها تأمين أي خدمات أساسية'
+                ],
+                ans: 0,
+                exp: 'شمل الباب الثامن الخدمات الاجتماعية، السكن المناسب، الرعاية الصحية، والماء والكهرباء والنقل.'
+            },
+            {
+                id: 28, topic: 'labor_law', type: 'mcq',
+                q: 'يحق للعامل أن يترك العمل دون إشعار إذا ثبت أن صاحب العمل قد:',
+                opts: [
+                    'أدخل عليه الغش وقت التعاقد فيما يتعلق بشروط العمل وظروفه',
+                    'طلب منه العناية بآلات الشركة',
+                    'طالبه بحفظ أسرار العمل الفنية',
+                    'حدد له أوقاتاً منتظمة للراحة والصلاة'
+                ],
+                ans: 0,
+                exp: 'وفق المادة الخامسة (العدل) يحق للعامل ترك العمل دون إشعار إذا أدخل عليه صاحب العمل الغش وقت التعاقد.'
+            },
+
+            // --- Topic 3: شروط المهنة في الإسلام (islamic_conditions) — 6 TF + 6 MCQ ---
+            {
+                id: 29, topic: 'islamic_conditions', type: 'tf',
+                q: 'الغاية تبرر الوسيلة في الإسلام؛ فيجوز كسب المال الحرام بشرط التصدق به في بناء مسجد.',
+                opts: ['صواب', 'خطأ'], ans: 1,
+                exp: 'الغاية لا تبرر الوسيلة، ويجب أن تكون الوسيلة مباحة؛ فالله طيب لا يقبل إلا طيباً.'
+            },
+            {
+                id: 30, topic: 'islamic_conditions', type: 'tf',
+                q: 'إذا اشتملت الوظيفة على حلال وحرام من خلال رأس مالها أو بعض أنشطتها فإنها تعد من «الشبهات».',
+                opts: ['صواب', 'خطأ'], ans: 0,
+                exp: 'نصت السلايدات على أن اشتمال الوظيفة على حلال وحرام في رأس مالها أو نشاطها يجعلها من الشبهات.'
+            },
+            {
+                id: 31, topic: 'islamic_conditions', type: 'tf',
+                q: 'العبرة في المهن الضارة التي قد يترتب عليها بعض المنافع التجارية أو الترفيهية هي بالمنفعة القليلة وليس بالغالب.',
+                opts: ['صواب', 'خطأ'], ans: 1,
+                exp: 'العبرة بالغالب؛ فقد حرم الله الخمر مع وجود منافع فيها لأن إثمها أكبر من نفعها.'
+            },
+            {
+                id: 32, topic: 'islamic_conditions', type: 'tf',
+                q: 'إذا تعارضت المنافع الاقتصادية والتجارية مع المبادئ والقيم الإسلامية فإنها تبطل وتسمى «المصلحة الملغاة».',
+                opts: ['صواب', 'خطأ'], ans: 0,
+                exp: 'حين تتعارض المنافع الاقتصادية مع المبادئ والقيم فإنها تبطل، وهذا هو تعريف «المصلحة الملغاة».'
+            },
+            {
+                id: 33, topic: 'islamic_conditions', type: 'tf',
+                q: 'يجوز الالتزام بشرط في عقد العمل حتى لو تضمن أمراً محرماً لأن «المؤمنون على شروطهم».',
+                opts: ['صواب', 'خطأ'], ans: 1,
+                exp: 'ما لم يتضمن العقد حراماً يُلتزم به، أما الشرط الذي ليس في كتاب الله فهو باطل وإن اشترط مئة شرط.'
+            },
+            {
+                id: 34, topic: 'islamic_conditions', type: 'tf',
+                q: '«اللّي» في قوله ﷺ «ليّ الواجد يحل عرضه وعقوبته» يقصد به المطل أي التأخير في أداء الأجر.',
+                opts: ['صواب', 'خطأ'], ans: 0,
+                exp: 'اللّي هو المطل أي التأخير في إعطاء الأجير أجره أو الحق المستحق عليه.'
+            },
+            {
+                id: 35, topic: 'islamic_conditions', type: 'mcq',
+                q: 'من شروط المهنة في الإسلام أن تكون:',
+                opts: [
+                    'مباحة ونافعة ولا تستلزم خلوة والوفاء بالعقد',
+                    'ذات راتب عالٍ فقط بغض النظر عن مصدرها',
+                    'شاقة وتستغرق كامل اليوم',
+                    'تجارية فقط دون الوظائف الخدمية'
+                ],
+                ans: 0,
+                exp: 'الشروط الأربعة هي: أن تكون مباحة، وأن تكون نافعة، وألا تستلزم خلوة بين الرجل والمرأة، والوفاء بالعقد.'
+            },
+            {
+                id: 36, topic: 'islamic_conditions', type: 'mcq',
+                q: 'إصدار أفلام أو إصدارات إلكترونية تشكك في العقيدة الإسلامية أو تنشر الإلحاد يُعد من صور:',
+                opts: ['الضرر المعنوي', 'الضرر الحسي', 'النفع الاقتصادي', 'التنافس المشروع'],
+                ans: 0,
+                exp: 'الضرر المعنوي هو الإضرار بعقيدة المسلم وفكره كإصدارات التشكيك في العقيدة أو نشر الإلحاد.'
+            },
+            {
+                id: 37, topic: 'islamic_conditions', type: 'mcq',
+                q: 'تأسيس شركات التدخين أو الخمور، أو صناعة الأدوية المقلدة والمغشوشة يُعد من صور:',
+                opts: ['الضرر المعنوي', 'الضرر الأخلاقي', 'الضرر الحسي', 'المصلحة المرسلة'],
+                ans: 2,
+                exp: 'الضرر الحسي هو الإضرار بالجسد أو الصحة كالتدخين والخمور والمخدرات والأدوية المغشوشة.'
+            },
+            {
+                id: 38, topic: 'islamic_conditions', type: 'mcq',
+                q: 'شركات الإعلام الفاضح وإشاعة العري ومواقع الإنترنت الإباحية تندرج ضمن:',
+                opts: ['الضرر الأخلاقي', 'الضرر الحسي', 'النفع الاجتماعي', 'المباحات'],
+                ans: 0,
+                exp: 'الضرر الأخلاقي هو إفساد الأخلاق في المجتمع كالإعلام الفاضح وإشاعة العري.'
+            },
+            {
+                id: 39, topic: 'islamic_conditions', type: 'mcq',
+                q: 'جهة التحريم في الوظيفة عندما يكون كل رأس مال العمل ربوياً أو نتيجة تأجير مبانٍ لأنشطة محرمة هي:',
+                opts: ['جهة مصدر الدخل', 'جهة النشاط فقط', 'جهة مخالفة الأنظمة', 'جهة الخلوة'],
+                ans: 0,
+                exp: 'يتناول التحريم جهة مصدر الدخل حين يكون رأس المال ربوياً أو من تأجير مبانٍ لأنشطة محرمة.'
+            },
+            {
+                id: 40, topic: 'islamic_conditions', type: 'mcq',
+                q: 'من الآثار السلبية لتأخير أجور العمال التي ذكرتها السلايدات:',
+                opts: [
+                    'كثرة الجريمة والعمل غير النظامي والاعتداء على أصحاب الأعمال والشكاوى في مكاتب العمل',
+                    'زيادة الولاء الوظيفي والإنتاجية',
+                    'انخفاض عدد القضايا في مكاتب العمل',
+                    'تعزيز الاستقرار المالي والنفسي للعامل'
+                ],
+                ans: 0,
+                exp: 'من آثار تأخير الأجور: كثرة الجريمة من العمالة الوافدة، العمل غير النظامي، الاعتداء على أصحاب الأعمال، والشكاوى في مكاتب العمل.'
+            }
+        ];
+
+        // =========================================================================
+        // 2. STATE & LOCALSTORAGE
+        // =========================================================================
+        const STORAGE_KEY = 'ethics_saudi_40_attempts_v1';
+        let selectedMode = 'all';
+        let selectedTopic = 'all';
+        let feedbackMode = 'instant';
+        let shuffleEnabled = true;
+
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = {};
+        let timerInterval = null;
+        let elapsedSeconds = 0;
+
+        // =========================================================================
+        // 3. HELPERS
+        // =========================================================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function formatTime(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function loadHistory() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+            catch (e) { return []; }
+        }
+
+        function saveAttempt(attempt) {
+            try {
+                const list = loadHistory();
+                list.unshift(attempt);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 12)));
+            } catch (e) {}
+        }
+
+        function clearHistory() {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            renderHistory();
+        }
+
+        function getFilteredQuestions() {
+            return QUESTIONS.filter(q => {
+                const matchMode = selectedMode === 'all' || q.type === selectedMode;
+                const matchTopic = selectedTopic === 'all' || q.topic === selectedTopic;
+                return matchMode && matchTopic;
+            });
+        }
+
+        function updateSelectionCount() {
+            const count = getFilteredQuestions().length;
+            document.getElementById('selection-count').textContent = `عدد الأسئلة المختارة: ${count} سؤالاً`;
+        }
+
+        // =========================================================================
+        // 4. VIEW & SETUP CONTROLS
+        // =========================================================================
+        function showView(viewId) {
+            ['view-start', 'view-quiz', 'view-results'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+
+            const isQuiz = viewId === 'view-quiz';
+            document.getElementById('header-timer').classList.toggle('hidden', !isQuiz);
+            document.getElementById('header-timer').classList.toggle('flex', isQuiz);
+            document.getElementById('header-home-btn').classList.toggle('hidden', viewId === 'view-start');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            stopTimer();
+            renderHistory();
+            showView('view-start');
+        }
+
+        function selectMode(mode) {
+            selectedMode = mode;
+            ['all', 'mcq', 'tf'].forEach(m => {
+                document.getElementById(`mode-${m}`).classList.toggle('active', m === mode);
+            });
+            updateSelectionCount();
+        }
+
+        function selectTopic(topic) {
+            selectedTopic = topic;
+            ['all', 'ethics_civil', 'labor_law', 'islamic_conditions'].forEach(t => {
+                document.getElementById(`topic-${t}`).classList.toggle('active', t === topic);
+            });
+            updateSelectionCount();
+        }
+
+        function renderHistory() {
+            const history = loadHistory();
+            const section = document.getElementById('history-section');
+            const list = document.getElementById('history-list');
+            if (history.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+            section.classList.remove('hidden');
+            list.innerHTML = history.map((h, i) => `
+                <div class="bg-parchment border border-line rounded-2xl p-3.5 flex items-center justify-between text-xs">
+                    <div>
+                        <div class="font-bold text-emeraldDeep">${h.label} • #${history.length - i}</div>
+                        <div class="text-muted mt-0.5">${h.date} • ${h.time}</div>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-base font-extrabold ${h.pct >= 80 ? 'text-emerald-700' : h.pct >= 60 ? 'text-copper' : 'text-red-700'}">${h.pct}%</div>
+                        <div class="text-muted">${h.correct}/${h.total}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 5. QUIZ ENGINE
+        // =========================================================================
+        function prepareQuestions(baseList, doShuffle) {
+            const list = doShuffle ? shuffleArray(baseList) : [...baseList];
+            return list.map(q => {
+                if (q.type === 'mcq' && doShuffle) {
+                    const mapped = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
+                    const shuffled = shuffleArray(mapped);
+                    return {
+                        ...q,
+                        opts: shuffled.map(o => o.text),
+                        ans: shuffled.findIndex(o => o.isCorrect)
+                    };
+                }
+                return { ...q };
+            });
+        }
+
+        function startNewQuiz() {
+            feedbackMode = document.querySelector('input[name="feedback-mode"]:checked').value;
+            shuffleEnabled = document.getElementById('toggle-shuffle').checked;
+            const base = getFilteredQuestions();
+            activeQuestions = prepareQuestions(base.length ? base : QUESTIONS, shuffleEnabled);
+            currentIndex = 0;
+            userAnswers = {};
+            startTimer();
+            showView('view-quiz');
+            renderCurrentQuestion();
+        }
+
+        function restartReshuffled() {
+            const base = getFilteredQuestions();
+            activeQuestions = prepareQuestions(base.length ? base : QUESTIONS, true);
+            currentIndex = 0;
+            userAnswers = {};
+            startTimer();
+            showView('view-quiz');
+            renderCurrentQuestion();
+        }
+
+        function retryWrongOnly() {
+            const wrong = activeQuestions.filter(q => userAnswers[q.id] !== q.ans);
+            if (!wrong.length) return;
+            activeQuestions = prepareQuestions(wrong, true);
+            currentIndex = 0;
+            userAnswers = {};
+            startTimer();
+            showView('view-quiz');
+            renderCurrentQuestion();
+        }
+
+        function startTimer() {
+            stopTimer();
+            elapsedSeconds = 0;
+            document.getElementById('timer-display').textContent = '00:00';
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                document.getElementById('timer-display').textContent = formatTime(elapsedSeconds);
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        function renderCurrentQuestion() {
+            const q = activeQuestions[currentIndex];
+            const selected = userAnswers[q.id];
+            const isAnswered = selected !== undefined;
+
+            const card = document.getElementById('question-card');
+            card.classList.remove('card-swap');
+            void card.offsetWidth;
+            card.classList.add('card-swap');
+
+            document.getElementById('q-badge-topic').textContent = TOPIC_LABELS[q.topic] || q.topic;
+            document.getElementById('q-badge-type').textContent = q.type === 'tf' ? 'صح وخطأ' : 'اختيار من متعدد';
+            document.getElementById('q-mode-pill').textContent = feedbackMode === 'instant' ? 'تصحيح فوري' : 'نمط الاختبار';
+            document.getElementById('q-cur-num').textContent = currentIndex + 1;
+            document.getElementById('q-total-num').textContent = activeQuestions.length;
+            document.getElementById('q-progress-bar').style.width = `${((currentIndex + 1) / activeQuestions.length) * 100}%`;
+            document.getElementById('q-answered-pill').classList.toggle('hidden', !isAnswered);
+
+            document.getElementById('q-text').textContent = q.q;
+
+            const letters = q.type === 'tf' ? ['✓', '✗'] : ['أ', 'ب', 'ج', 'د'];
+            document.getElementById('q-options').innerHTML = q.opts.map((opt, idx) => {
+                let cls = 'quiz-opt w-full text-right p-4 rounded-2xl border-2 flex items-center gap-3 text-sm sm:text-base font-medium ';
+                let disabled = '';
+
+                if (feedbackMode === 'instant' && isAnswered) {
+                    disabled = 'disabled';
+                    if (idx === q.ans) cls += 'border-emerald-600 bg-emerald-50 text-emerald-950 font-bold';
+                    else if (idx === selected) cls += 'border-red-500 bg-red-50 text-red-950';
+                    else cls += 'border-line bg-parchment/50 opacity-60';
+                } else {
+                    cls += selected === idx
+                        ? 'border-emeraldDeep bg-copperSoft text-emeraldDeep font-bold'
+                        : 'border-line bg-white text-ink';
+                }
+
+                return `
+                    <button type="button" onclick="selectOption(${idx})" ${disabled} class="${cls}">
+                        <span class="w-8 h-8 rounded-xl bg-parchment border border-line flex items-center justify-center font-bold text-xs shrink-0">${letters[idx]}</span>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const ratBox = document.getElementById('q-rationale');
+            if (feedbackMode === 'instant' && isAnswered) {
+                const isRight = selected === q.ans;
+                ratBox.className = `mt-6 p-4 rounded-2xl border text-sm leading-relaxed ${isRight ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-red-50 border-red-200 text-red-950'}`;
+                ratBox.innerHTML = `<i class="fa-solid ${isRight ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-red-600'} ml-1.5"></i><strong>${isRight ? 'إجابة صحيحة!' : 'إجابة غير صحيحة:'}</strong> ${q.exp}`;
+                ratBox.classList.remove('hidden');
+            } else {
+                ratBox.classList.add('hidden');
+            }
+
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            const nextBtn = document.getElementById('btn-next');
+            if (currentIndex === activeQuestions.length - 1) {
+                nextBtn.innerHTML = 'إنهاء وعرض النتيجة<i class="fa-solid fa-check mr-1"></i>';
+                nextBtn.onclick = openFinishModal;
+            } else {
+                nextBtn.innerHTML = 'التالي<i class="fa-solid fa-arrow-left mr-1"></i>';
+                nextBtn.onclick = () => navigateQuestion(1);
+            }
+        }
+
+        function selectOption(idx) {
+            const q = activeQuestions[currentIndex];
+            if (feedbackMode === 'instant' && userAnswers[q.id] !== undefined) return;
+            userAnswers[q.id] = idx;
+            renderCurrentQuestion();
+        }
+
+        function navigateQuestion(delta) {
+            const next = currentIndex + delta;
+            if (next >= 0 && next < activeQuestions.length) {
+                currentIndex = next;
+                renderCurrentQuestion();
+            }
+        }
+
+        // =========================================================================
+        // 6. FINISH & RESULTS SCREEN
+        // =========================================================================
+        function openFinishModal() {
+            const unanswered = activeQuestions.length - Object.keys(userAnswers).length;
+            const msg = unanswered > 0
+                ? `لديك ${unanswered} أسئلة لم تُجب عنها بعد. هل تريد إنهاء الاختبار الآن وعرض النتيجة؟`
+                : 'ممتاز! أجبت على جميع الأسئلة. هل تريد عرض النتيجة النهائية؟';
+            document.getElementById('finish-modal-msg').textContent = msg;
+            document.getElementById('finish-modal').classList.remove('hidden');
+        }
+
+        function closeFinishModal() {
+            document.getElementById('finish-modal').classList.add('hidden');
+        }
+
+        function finalizeQuiz() {
+            closeFinishModal();
+            stopTimer();
+
+            let correct = 0;
+            const topicStats = {
+                ethics_civil: { label: TOPIC_LABELS.ethics_civil, total: 0, ok: 0 },
+                labor_law: { label: TOPIC_LABELS.labor_law, total: 0, ok: 0 },
+                islamic_conditions: { label: TOPIC_LABELS.islamic_conditions, total: 0, ok: 0 }
+            };
+
+            activeQuestions.forEach(q => {
+                topicStats[q.topic].total++;
+                if (userAnswers[q.id] === q.ans) {
+                    correct++;
+                    topicStats[q.topic].ok++;
+                }
+            });
+
+            const total = activeQuestions.length;
+            const wrong = total - correct;
+            const pct = Math.round((correct / total) * 100);
+            const timeStr = formatTime(elapsedSeconds);
+
+            saveAttempt({
+                label: selectedTopic === 'all' ? (selectedMode === 'all' ? 'اختبار شامل' : selectedMode === 'mcq' ? 'اختيار من متعدد' : 'صح وخطأ') : TOPIC_LABELS[selectedTopic],
+                pct,
+                correct,
+                total,
+                time: timeStr,
+                date: new Date().toLocaleDateString('ar-SA')
+            });
+
+            document.getElementById('res-pct').textContent = `${pct}%`;
+            document.getElementById('res-fraction').textContent = `${correct}/${total}`;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-time').textContent = timeStr;
+            document.getElementById('res-message').textContent =
+                pct >= 90 ? 'ممتاز جداً! إتقان رائع للسلايدات الثلاثة.' :
+                pct >= 75 ? 'أداء جيد جداً! راجع الأخطاء القليلة للوصول إلى الدرجة الكاملة.' :
+                'بداية طيبة! يمكنك إعادة اختبار الأخطاء فقط لتثبيت المعلومات.';
+
+            document.getElementById('btn-retry-wrong').style.display = wrong > 0 ? 'inline-flex' : 'none';
+
+            // Animate SVG Ring
+            const circ = 326.73;
+            const ring = document.getElementById('res-ring');
+            ring.style.strokeDashoffset = circ;
+            setTimeout(() => {
+                ring.style.strokeDashoffset = circ - (pct / 100) * circ;
+                ring.style.stroke = pct >= 80 ? '#15803d' : pct >= 60 ? '#B86B2B' : '#b91c1c';
+            }, 80);
+
+            // Topic Breakdown
+            const activeTopics = Object.values(topicStats).filter(t => t.total > 0);
+            document.getElementById('res-breakdown').innerHTML = activeTopics.map(t => {
+                const p = Math.round((t.ok / t.total) * 100);
+                return `
+                    <div class="bg-parchment border border-line rounded-2xl p-3.5">
+                        <div class="flex items-center justify-between text-xs font-bold mb-2 gap-2">
+                            <span class="text-emeraldDeep truncate">${t.label}</span>
+                            <span class="text-muted shrink-0">${t.ok}/${t.total}</span>
+                        </div>
+                        <div class="w-full h-2 bg-surface rounded-full overflow-hidden border border-line">
+                            <div class="h-full ${p >= 80 ? 'bg-emerald-700' : p >= 60 ? 'bg-copper' : 'bg-red-700'} rounded-full transition-all duration-700" style="width:${p}%"></div>
+                        </div>
+                        <div class="text-[11px] font-bold text-left mt-1 ${p >= 80 ? 'text-emerald-700' : p >= 60 ? 'text-copper' : 'text-red-700'}">${p}%</div>
+                    </div>
+                `;
+            }).join('');
+
+            // Full Detailed Review
+            document.getElementById('res-review-container').classList.remove('hidden');
+            document.getElementById('res-review-list').innerHTML = activeQuestions.map((q, i) => {
+                const uIdx = userAnswers[q.id];
+                const isOk = uIdx === q.ans;
+                const userText = uIdx !== undefined ? q.opts[uIdx] : 'لم تُجب عن السؤال';
+                return `
+                    <div class="editorial-card rounded-2xl p-4 sm:p-5 border-2 ${isOk ? 'border-emerald-200' : 'border-red-200'} text-sm space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="font-bold text-emeraldDeep">${i + 1}. ${q.q}</div>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ${isOk ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                                ${isOk ? 'صحيحة' : 'خاطئة'}
+                            </span>
+                        </div>
+                        <div class="text-[11px] font-bold text-copper">${TOPIC_LABELS[q.topic]} • ${q.type === 'tf' ? 'صح وخطأ' : 'اختيار من متعدد'}</div>
+                        <div class="text-xs sm:text-sm space-y-1">
+                            <div><span class="text-muted font-bold">إجابتك:</span> <span class="${isOk ? 'text-emerald-700 font-bold' : 'text-red-700 font-bold'}">${userText}</span></div>
+                            ${!isOk ? `<div><span class="text-muted font-bold">الإجابة الصحيحة:</span> <span class="text-emerald-800 font-bold">${q.opts[q.ans]}</span></div>` : ''}
+                        </div>
+                        <div class="text-xs text-muted bg-parchment border border-line rounded-xl p-2.5">
+                            <strong>التعليل:</strong> ${q.exp}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            showView('view-results');
+        }
+
+        function toggleReview() {
+            const el = document.getElementById('res-review-container');
+            el.classList.toggle('hidden');
+            if (!el.classList.contains('hidden')) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        window.onload = function () {
+            updateSelectionCount();
+            renderHistory();
+        };
+    </script>
+</body>
+</html>
